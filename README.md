@@ -38,6 +38,12 @@ composer require mykolapodpriatov/polygon-kit
 
 Requires PHP **8.2+**. No native extensions.
 
+## Coordinates
+
+Y grows upward. A quarter turn counter-clockwise about the origin sends `(1, 0)` to `(0, 1)`. `Polygon::regular()` uses the same frame: start angle `0` is +X, then counter-clockwise.
+
+A ring may be stored clockwise or counter-clockwise. Constructors keep the winding you pass. `Polygon::orientation()` reports it from the sign of the signed area (positive is counter-clockwise). `tests/Unit/Predicate/OrientationTest.php` locks both: the unit square is counter-clockwise, and `clockwiseSquare()` is clockwise.
+
 ## Features
 
 | Area | API |
